@@ -9,10 +9,14 @@
 
 <body>
     
-    <header>
+     <header>
         <nav class="navbar" aria-label="Main Navigation">
 
-            <button type="button" class="menu-button" aria-label="Open menu">
+            <button type="button"
+                    class="menu-button"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="navigation-menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -23,10 +27,43 @@
             <button type="button" class="cart-button" aria-label="Shopping basket, 0 items">
                 0
             </button>
+
         </nav>
+        
+        <div class="menu-overlay hidden"></div>
+
+        <nav class="navigation-menu"
+             id="navigation-menu" 
+             aria-label="Side 
+             navigation" 
+             hidden>
+
+             <div class="menu-header">
+
+                <button type="button"
+                        class="close-menu"
+                        aria-label="Close menu">
+                    x
+                </button>
+                    
+                <a href="index.html" class="logo">FRAM</a>
+
+             </div>
+
+             <ul class="menu-links">
+                <li><a href="products.html">Products</a></li>
+                <li><a href="chat.html">Chat</a></li>
+                <li class="menu-checkout">
+                    <button type="button" class="checkout-button">
+                        Checkout
+                    </button>
+                </li>
+             </ul>
+        </nav>
+
     </header>
 
-
+    
     <main>
 
         <section class="produce">
@@ -112,7 +149,7 @@
                     <p class="product-weight">0.2 kg</p>
                 </article>
 
-                
+
                 <article class="product-card">
                     <div class="product-image">
                         <img src="images/Potatos.png" alt="Potatos">
