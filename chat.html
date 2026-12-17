@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRAM | Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main Navigation">
+
+            <button type="button" class="menu-button" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="index.html" class="logo">FRAM</a>
+
+            <button type="button" class="cart-button" aria-label="Shopping basket, 0 items">
+                0
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="chat">
+            <h1 class="visually-hidden">Chat with FRAM</h1>
+
+            <div class="chat-window">
+
+                <div class="chat-messages" role="log">
+
+                    <div class="bot-message">
+                        <span class="bot-name">FRAM</span>
+                        <p>What can I help you with today?</p>
+                    </div>
+                </div>
+
+                <form class="chat-form">
+                    <label for="chat-input" class="visually-hidden">
+                        Your message
+                    </label>
+
+                    <textarea id="chat-input"
+                                name="message"
+                                placeholder="Type your message here..."
+                               required></textarea>
+
+                    <button type="submit" aria-label="Send message">
+                        Send
+                    </button>
+                </form>
+
+                <p class="chat-status" role="status"></p>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
