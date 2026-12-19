@@ -414,10 +414,97 @@ header{
     align-self: flex-start;
 }
 
+    /* Popular produce section */
+
+.popular-produce {
+    background-color: var(--color-white);
+    padding: 64px 42px;
+}
+.popular-produce h2 {
+    font-size: 36px;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 46px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+.product-card {
+    min-width: 0;
+    width: 100%;
+}
+.product-image {
+    position: relative;
+    width: 100%;
+}
+.product-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 433 / 459;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.add-to-basket {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    height: 40px;
+    padding: 16px 10px;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    border: none;
+    border-radius: 44px;
+    font-size: 16px;
+    line-height: 1;
+}
+.add-to-basket::after {
+    content: "↑";
+    font-size: 16px;
+    line-height: 1;
+}
+.add-to-basket hover {
+    background-color: var(--color-red);
+}
+.add-to-basket:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: -4px;
+}
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 16px;
+}
+.product-info h3,
+.product-info h2,
+.product-info p {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+.product-weight {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--color-grey);
+    margin-top: 12px;
+    line-height: 1.2;
+}
 
 
 
- /* Style mobile*/
+   /* Style mobile */
+
 @media (max-width: 768px) {
     .navigation-menu {
         width: 100%;
@@ -461,7 +548,8 @@ header{
         aspect-ratio: 464 / 321;
     }
 
-        /* How it works - mobile*/
+
+         /* How it works - mobile*/
 .how-it-works {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -487,4 +575,39 @@ header{
 .step-content {
     gap: 29px;
 }
+
+
+        /* Popular produce - mobile */
+.popular-produce {
+    padding: 64px 18px;   
 }
+.popular-produce h2 {
+    font-size: 24px;
+    margin-bottom: 46px;
+}
+.popular-produce .product-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+.popular-produce .product-card {
+    min-width: 0;
+    width: 100%;
+    scroll-snap-align: start;
+}
+.popular-produce .product-info {
+    margin-top: 18px;
+}
+.popular-produce .product-info h3,
+.popular-produce .product-info p {
+    font-size: 22px;
+}
+.popular-produce .product-weight {
+    font-size: 18px;
+    margin-top: 12px;
+}
+}
+
