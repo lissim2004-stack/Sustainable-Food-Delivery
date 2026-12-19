@@ -633,6 +633,124 @@ header{
 }
 
 
+    /* Style - Chat page */
+.chat {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100dvh - 72px);
+    padding: 144px 10px;
+    overflow: hidden;
+}
+.chat::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    background-image: url("../images/Hero.png");
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px) brightness(0.7);
+    z-index: -1;
+}
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 664px;
+    height: 720px;
+    background-color: var(--color-white);
+    border-radius: 24px;
+    padding: 24px;
+    gap: 24px;
+}
+.back-link {
+    position: absolute;
+    top: 24px;
+    left: 42px;
+    color: var(--color-white);
+    font-size: 16px;
+    text-decoration: underline;
+}
+
+    /* Chat messages */
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 24px;
+    overflow-y: auto;
+}
+.bot-message {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+}
+.bot-message:first-child {
+    margin-top: auto;
+}
+.bot-name {
+    font-family: var(--font-accent);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1;
+}
+.bot-message p {
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--color-black);
+    background-color: var(--color-cream);
+    padding: 10px;
+    border-radius: 24px;
+    width: fit-content;
+}
+
+/* Chat form */
+.chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    width: 100%;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-width: 0;
+    height: 113px;
+    padding: 12px;
+    background-color: var(--color-sky-blue);
+    color: var(--color-black);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.2;
+    resize: none;
+}
+.chat-form button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 44px;
+    flex-shrink: 0;
+    background-color: var(--color-red);
+    color: var(--color-white);
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1;
+}
+.chat-status {
+    font-size: 14px;
+    color: var(--color-grey);
+}
+.chat-status:empty {
+    display: none;
+}
+
 
    /***** Style mobile *****/
 
@@ -785,7 +903,7 @@ header{
     min-width: 0;
 }
 
-    /* Parnering farms - mobile */
+    /* Partnering farms - mobile */
 .partnering-farms {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -809,6 +927,45 @@ header{
 .farm-map {
     width: 100%;
     height: 400px;
+}
+
+
+    /* Chat page - mobile */
+.chat {
+    min-height: calc(100dvh - 72px);
+    padding: 0;
+    background-color: var(--color-white);
+}
+.chat::before {
+    display: none;
+}
+.chat-window {
+    max-width: none;
+    height: calc(100dvh - 72px);
+    max-height: none;
+    border-radius: 0;
+    padding: 64px 18px 24px;
+    gap: 18px
+}
+.back-link {
+    top: 18px;
+    left: 18px;
+    color: var(--color-black);
+}
+.chat-messages {
+    gap: 18px;
+}
+
+    /* Chat form - mobile*/
+.bot-message p {
+    overflow-wrap: anywhere; 
+}
+.bot-name {
+    flex-shrink: 0;
+}
+.chat-form button {
+    width: 60px;
+    height: 44px;
 }
 
 }
