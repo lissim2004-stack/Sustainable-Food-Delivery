@@ -89,6 +89,8 @@ header{
     top: 0;
     z-index: 100;
     background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-black);
+    padding: 0px 10px;
 }
 
 .navbar {
@@ -121,7 +123,6 @@ header{
 
 .logo {
     font-family: var(--font-accent);
-    font-weight: 200;
     font-size: 36px;
     line-height: 1;
     text-decoration: none;
@@ -133,8 +134,8 @@ header{
     color: var(--color-black);
     border: none;
     border-radius: 50px;
-    min-width: 64px;
-    min-height: 44px;
+    min-width: 47px;
+    min-height: 36px;
     padding: 8px 20px;
 }
 
@@ -370,15 +371,16 @@ header{
   }
 .step {
     display: grid;
-    grid-template-columns: 36fr 64fr;
+    grid-template-columns: minmax(0, 320fr) minmax(0, 533fr);
+    grid-template-rows: auto;
     align-items: center;
-    gap: 32px;
-    padding: 80px 30px;
+    gap: 40px;
+    padding: 32px 42px 32px 30px;
     border-bottom: 1px solid var(--color-black);
 }
 
 .step:first-child {
-    min-height: 260px;
+    min-height: 261px;
 }
 .step:not(:first-child) {
     min-height: 214px;
@@ -390,21 +392,23 @@ header{
 
 .step h3 {
     font-size: 20px;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1.2;
     text-transform: uppercase;
 }
 .step p {
     font-size: 16px;
     line-height: 1.2;
+    font-weight: 400;
 }
 .step-content {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 29px;
 }
 .step a {
     font-size: 16px;
+    font-weight: 200;
     color: var(--color-grey);
     text-decoration: none;
     align-self: flex-start;
@@ -456,4 +460,31 @@ header{
         height: auto;
         aspect-ratio: 464 / 321;
     }
+
+        /* How it works - mobile*/
+.how-it-works {
+    grid-template-columns: 1fr;
+    min-height: auto;
+}
+.how-it-works h2 {
+    padding:64px 18px;
+    font-size: 24px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-black);
+}
+.step {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 40px 18px;
+}
+.step:first-child,
+.step:not(:first-child) {
+    min-height: auto;
+}
+.step h3 {
+    font-size: 18px;
+}
+.step-content {
+    gap: 29px;
+}
 }
