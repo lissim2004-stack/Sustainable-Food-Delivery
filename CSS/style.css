@@ -501,9 +501,87 @@ header{
     line-height: 1.2;
 }
 
+    /* Footer */
+.footer {
+    background-color: var(--color-red);
+    color: var(--color-white);
+    padding: 64px 42px 96px;
+}
+.footer-logo {
+    display: block;
+    font-family: var(--font-accent);
+    font-weight: 200;
+    font-size: 48px;
+    line-height: 1;
+    text-decoration: none;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--color-white);
+}
+
+.newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 48px;
+    max-width: 448px;
+}
+.newsletter h2 {
+    font-size: 36px;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+.newsletter p {
+    font-size: 24px;
+    font-weight: 200;
+    line-height: 1.4;
+    font-family: var(--font-accent);
+}
+
+    /* Style Form*/
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.newsletter-form input {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: var(--color-white);
+    color: var(--color-black);
+   border: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+.newsletter-form input::placeholder {
+    color: var(--color-grey);
+    font-size: 16px;
+}
+.newsletter-form button {
+    width: 100%;
+    padding: 10px 16px;
+    margin-top: 8px;
+    background-color: var(--color-sky-blue);
+    color: var(--color-black);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+.newslette-form button:hover {
+    background-color: var(--color-cream);
+}
+.newsletter-form input:focus-visible,
+.newsletter-form button:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 4px;
+}
 
 
-   /* Style mobile */
+
+
+
+
+   /***** Style mobile *****/
 
 @media (max-width: 768px) {
     .navigation-menu {
@@ -609,5 +687,36 @@ header{
     font-size: 18px;
     margin-top: 12px;
 }
-}
 
+    /* Footer Mobile */
+.footer {
+    padding: 64px 18px;
+}
+.footer-logo {
+    font-size: 48px;
+    padding-bottom: 24px;
+}
+.newsletter {
+    max-width: 100%;
+    padding-top: 34px;
+    gap: 34px;
+}
+.newsletter h2 {
+    font-size: 24px;
+    line-height:1.2;
+}
+.newsletter p {
+    font-size: 16px;
+    line-height: 1.2;
+}
+.newsletter-form {
+    gap: 16px;
+}
+.newsletter-form input,
+.newsletter-form button {
+    min-height: 44px;
+}
+.newsletter-form button {
+    margin-top: 8px;
+}
+}
