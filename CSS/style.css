@@ -83,8 +83,7 @@ h1, h2, h3 {
     font-weight: 200;
 }
 
-/* Header and navigation */
-
+        /* Header and navigation */
 header{
     position: sticky;
     top: 0;
@@ -139,8 +138,7 @@ header{
     padding: 8px 20px;
 }
 
-/* Navigation drawer/popovermenu */
-
+        /* Navigation drawer/popovermenu */
 .menu-overlay {
     position: fixed;
     inset: 0;
@@ -161,7 +159,7 @@ header{
     flex-direction: column;
 }
 
-/* Menu header with close button and logo */
+        /* Menu header with close button and logo */
 .menu-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -210,13 +208,8 @@ header{
     margin-top: auto;
 }
 
-@media (max-width: 768px) {
-    .navigation-menu {
-        width: 100%;
-    }
-}
 
- /* Hero section */
+        /* Hero section */
 .hero {
     min-height: 952px;
     background-image: url(../images/Hero.png);
@@ -234,7 +227,7 @@ header{
     padding: 5vh 24px 32px;
 }
 
- /* Style logo on hero */
+        /* Style logo on hero */
 .hero h1 {
     font-family: var(--font-accent);
     font-weight: 200;
@@ -263,8 +256,103 @@ header{
     margin: 0 auto;
 }
 
+
+        /* Shop and Chat sections*/
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    background-color: var(--color-white);
+}
+
+.shop-section,
+.chat-section {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    min-width: 0;
+    padding: 64px clamp(24px, 8.89vw, 128px);
+    text-align: center;
+    border-bottom: 1px solid var(--color-black); 
+}
+.shop-section {
+    border-right: 1px solid var(--color-black);
+}
+
+.features h2 {
+    font-size: clamp(16px, 3vw, 36px);
+    text-transform: uppercase;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 16;
+
+}
+
+.features p {
+    font-family: var(--font-primary);
+    font-weight: 300;
+    font-size: clamp(16px, 3vw, 20px);
+    line-height:1.2;
+    text-align: center;
+}
+
+.features h2 + p {
+    margin-bottom: 36px;
+}
+
+  /* Style images, feature section*/
+.features img {
+    display:block;
+    width: 100%;
+    height: 321px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 36px;
+}
+
+.features img + p {
+    margin-bottom: 36px;
+}
+
+  /*Style links as buttons*/
+.features a {
+    display: inline-block;
+    justify-self: stretch;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: var(--color-red);
+    color: var(--color-white);
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.features a:hover {
+    background-color: var(--color-dark-red);
+}
+
+.features a:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 4px;
+}
+
+
+
+
+
+
+
  /* Style mobile*/
 @media (max-width: 768px) {
+    .navigation-menu {
+        width: 100%;
+    }
+    
     .hero {
         min-height: calc(100dvh - 72px)
     }
@@ -276,5 +364,26 @@ header{
     .hero p {
         font-size: 16px;
         max-width: 240;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: 0;
+    }
+    .shop-section,
+    .chat-section {
+        display: flex;
+        flex-direction: column;
+        grid-row: auto;
+        gap: 24px;
+        padding: 32px 24px;
+    }
+    .features a {
+        align-self: stretch;
+    }
+    .features img {
+        height: auto;
+        aspect-ratio: 464 / 321;
     }
 }
