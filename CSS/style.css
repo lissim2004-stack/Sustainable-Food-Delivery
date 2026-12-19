@@ -490,7 +490,7 @@ header{
 .product-info h2,
 .product-info p {
     font-size: 24px;
-    font-weight: 400;
+    font-weight: 300;
     line-height: 1.2;
 }
 .product-weight {
@@ -576,8 +576,61 @@ header{
     outline-offset: 4px;
 }
 
+    /* Produce page */
+.produce {
+    background-color: var(--color-cream);
+    padding: 64px 42px;
+}
 
+.produce h1 {
+    font-size: 36px;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+.produce-description {
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.4;
+    max-width: 700px;
+    margin-bottom: 46px;
+}
+   
 
+    /* Partnering farms section */
+.partnering-farms {
+    display: grid;
+    grid-template-columns: minmax(0, 475fr) minmax(0, 826fr);
+    min-height: 529px;
+    background-color: var(--color-cream);
+    border-top: 1px solid var(--color-black);
+}
+.partnering-farms h2 {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 0 42px;
+    font-size: 36px;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.2;
+    border-right: 1px solid var(--color-black);
+}
+.farm-map-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px;
+    gap: 10px;
+    min-width: 0;
+}
+.farm-map {
+    width: 100%;
+    height: 401px;
+    background-color: var(--color-sky-blue);
+    overflow: hidden;
+}
 
 
 
@@ -598,7 +651,7 @@ header{
     }
     .hero p {
         font-size: 16px;
-        max-width: 240;
+        max-width: 240px;
     }
 
     .features {
@@ -688,6 +741,7 @@ header{
     margin-top: 12px;
 }
 
+
     /* Footer Mobile */
 .footer {
     padding: 64px 18px;
@@ -719,4 +773,42 @@ header{
 .newsletter-form button {
     margin-top: 8px;
 }
+
+    /* Produce page - mobile */
+.produce .product-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+.produce .product-card {
+    width: 100%;
+    min-width: 0;
+}
+
+    /* Parnering farms - mobile */
+.partnering-farms {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 48px 0;
+    gap: 0;
+}
+.partnering-farms h2 {
+    padding: 0 18px;
+    font-size: 24px;
+    line-height: 1;
+    border-right: none;
+    border-bottom: none;
+    margin-bottom: 24px;
+    text-align: center;
+    justify-content: center;
+    width: 100%;
+}
+.farm-map-container {
+    padding: 0 18px 24px;
+}
+.farm-map {
+    width: 100%;
+    height: 400px;
+}
+
 }
