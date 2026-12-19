@@ -342,7 +342,73 @@ header{
 }
 
 
+  /* How it works section */
 
+.how-it-works {
+    display: grid;
+    grid-template-columns: minmax(0, 475fr) minmax(0, 965fr);
+    min-height: 903px;
+    background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-black);
+  }
+
+.how-it-works h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 42px;
+    font-size: 36px;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.2;
+    border-right: 1px solid var(--color-black);
+  }
+.how-it-works-steps {
+    display: flex;
+    flex-direction: column;
+  }
+.step {
+    display: grid;
+    grid-template-columns: 36fr 64fr;
+    align-items: center;
+    gap: 32px;
+    padding: 80px 30px;
+    border-bottom: 1px solid var(--color-black);
+}
+
+.step:first-child {
+    min-height: 260px;
+}
+.step:not(:first-child) {
+    min-height: 214px;
+}
+
+.step:last-child {
+    border-bottom: none;
+}
+
+.step h3 {
+    font-size: 20px;
+    font-weight: 200;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.step p {
+    font-size: 16px;
+    line-height: 1.2;
+}
+.step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.step a {
+    font-size: 16px;
+    color: var(--color-grey);
+    text-decoration: none;
+    align-self: flex-start;
+}
 
 
 
@@ -378,6 +444,10 @@ header{
         grid-row: auto;
         gap: 24px;
         padding: 32px 24px;
+    }
+    .shop-section {
+        border-right: none;
+        border-bottom: 1px solid var(--color-black);
     }
     .features a {
         align-self: stretch;
