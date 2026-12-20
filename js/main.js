@@ -7,7 +7,8 @@ const closeMenuButton = document.querySelector(".close-menu");
 const navigationMenu = document.querySelector(".navigation-menu");
 const menuOverlay = document.querySelector(".menu-overlay");
 
-// function to open menu:
+// Open navigation menu
+
 function openMenu() {
     navigationMenu.hidden = false;
     menuOverlay.hidden = false;
@@ -16,29 +17,32 @@ function openMenu() {
     closeMenuButton.focus();
 }
 
-// function to close menu:
+// Close navigation menu
+
 function closeMenu() {
-    navigationMenu.hidden =true;
+    navigationMenu.hidden = true;
     menuOverlay.hidden = true;
     menuButton.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
     menuButton.focus();
 }
 
-// When to run functions:
+// Menu event listeners
+
 menuButton.addEventListener("click", openMenu);
 closeMenuButton.addEventListener("click", closeMenu);
 menuOverlay.addEventListener("click", closeMenu);
 
 // Keyboard navigation and accessibility
+
 document.addEventListener("keydown", (event) => {
     if (navigationMenu.hidden) {
         return;
     }
-    if (event.key ==="Escape") {
+    if (event.key === "Escape") {
         closeMenu();
     }
-    if (event.key ==="Tab") {
+    if (event.key === "Tab") {
         const focusableElements =
             navigationMenu.querySelectorAll("a[href], button");
 

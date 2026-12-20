@@ -1,12 +1,15 @@
 
-//Chat elements
+// Chat elements
 const chatForm = document.querySelector(".chat-form");
 const chatInput = document.querySelector("#chat-input");
 const chatMessages = document.querySelector(".chat-messages");
 const chatStatus = document.querySelector(".chat-status");
 const typingIndicator = document.querySelector(".typing-indicator");
+const sendButton = chatForm.querySelector("button");
+
 
 // Generate a response based on keywords
+
 function getBotResponse(message) {
     const text = message.toLowerCase();
 
@@ -33,8 +36,8 @@ function getBotResponse(message) {
     return "I can help you with products, prices, delivery, farms and sustainability.";
 }
 
-
 // Display a message in the chat window
+
 function addMessage(message, sender) {
     const messageContainer = document.createElement("div");
     messageContainer.classList.add(`${sender}-message`);
@@ -55,7 +58,8 @@ function addMessage(message, sender) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-//Handle chat form submission
+// Handle chat form submission
+
 chatForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -67,12 +71,9 @@ chatForm.addEventListener("submit", (event) => {
     }
 
     addMessage(message, "user");
-
     chatForm.reset();
 
-    const sendButton = chatForm.querySelector("button");
     sendButton.disabled = true;
-
     typingIndicator.hidden = false;
 
     chatStatus.classList.add("visually-hidden");
@@ -84,13 +85,11 @@ chatForm.addEventListener("submit", (event) => {
 
             chatStatus.textContent = ""; 
             addMessage(response, "bot");
-
         } catch (error) {
             chatStatus.textContent =
                 "Unable to respond. Please try again.";
 
             console.error(error);
-
         } finally {
             typingIndicator.hidden = true;
             chatStatus.classList.remove("visually-hidden");

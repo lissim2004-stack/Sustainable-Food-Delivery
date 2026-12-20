@@ -1,19 +1,22 @@
 
-//Initialize farm map
+// Initialize farm map
 const map = L.map("farm-map").setView([60.2, 10.6], 10);
+const mapStatus = document.querySelector("#map-status");
 
 // Add OpenStreetMap tiles
+
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19
 }).addTo(map);
 
+// Fetch farm location from Nominatim API
 
-// Fetch farm location from nominatim API
 async function fetchFarmLocation() {
     const address = "Oppdalslinna 242, 2740 Roa, Norway";
     const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`;
 
+    // Use cached location to avoid unnecessary API requests
     const cachedLocation = localStorage.getItem("farmLocation");
 
     if (cachedLocation) {
@@ -23,7 +26,7 @@ async function fetchFarmLocation() {
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error("could not fetch farm location.");
+        throw new Error("Could not fetch farm location.");
     }
 
     const data = await response.json();
@@ -43,10 +46,8 @@ async function fetchFarmLocation() {
 }
 
 
-const mapStatus = document.querySelector("#map-status");
+// Display farm location on the map
 
-
-//Display farm location on the map
 async function displayFarmLocation() {
     mapStatus.textContent = "Loading farm location...";
 
