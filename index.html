@@ -6,6 +6,7 @@
     <title>FRAM</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script src="js/form.js" defer></script>
 </head>
 
 <body>
@@ -203,15 +204,22 @@
             <h2>Stay updated</h2>
             <p>Sign up for our newsletter to be the first to know about new produce or other exciting news!</p>
 
+
             <form class="newsletter-form">
-                <label for="first-name" class="visually-hidden">First Name</label>
+                <label for="first-name" class="visually-hidden">
+                    First Name
+                </label>
+
                 <input type="text" 
                         id="first-name" 
                         name="first-name"
                         placeholder="First Name"
                         autocomplete="given-name"
                         required>
-                <label for="email" class="visually-hidden">E-mail address</label>
+
+                <label for="email" class="visually-hidden">
+                    E-mail address
+                </label>
 
                 <input type="email" 
                         id="email" 
@@ -219,7 +227,10 @@
                         placeholder="E-mail address"
                         autocomplete="email"
                         required>
+                
                 <button type="submit">Send</button>
+
+                <p class="form-status" role="status"></p>
 
             </form>
         </section>
