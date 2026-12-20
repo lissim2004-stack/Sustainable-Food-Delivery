@@ -1,4 +1,7 @@
 
+/* ========================================
+   01. VARIABLES
+======================================== */
 
 :root {
     --color-cream: rgb(247, 242, 222);
@@ -15,6 +18,10 @@
     --font-accent: "Frank Ruhl Libre", serif;
 }
 
+/* ========================================
+   02. GLOBAL STYLES
+======================================== */
+
 *,
 *::before,
 *::after {
@@ -23,19 +30,15 @@
 
 body {
     margin: 0;
-}
-
-h1, h2, h3, p {
-    margin: 0;
-}
-
-
-body {
     background-color: var(--color-cream);
     color: var(--color-black);
     font-family: var(--font-primary);
     font-weight: 400;
     line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin: 0;
 }
 
 img {
@@ -51,18 +54,31 @@ a {
 button,
 input,
 textarea {
-    cursor: pointer;
+    font: inherit;
 }
 
 button {
+    cursor: pointer;
     transition: background-color 0.2s ease,
                 opacity 0.2s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-    button {
-        transition: none;
-    }
+
+h1, h2, h3 {
+    font-weight: 400;
 }
+
+.logo,
+.footer-logo,
+.hero h1,
+.bot-name
+.accent-text {
+    font-family: var(--font-accent);
+    font-weight: 200;
+}
+
+/* ========================================
+   03. ACCESSIBILITY
+======================================== */
 
 [hidden] {
     display: none !important;
@@ -80,20 +96,6 @@ button {
     border: 0;
 }
 
-h1, h2, h3 {
-    font-weight: 400;
-}
-
-.logo,
-.footer-logo,
-.hero h1,
-.bot-name,
-.accent-text {
-    font-family: var(--font-accent);
-    font-weight: 200;
-}
-
-    /* Keyboard focus */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -109,8 +111,10 @@ textarea:focus-visible {
 }
 
 
+/* ========================================
+   04. HEADER AND NAVIGATION
+======================================== */
 
-        /* Header and navigation */
 header{
     position: sticky;
     top: 0;
@@ -149,7 +153,6 @@ header{
 }
 
 .logo {
-    font-family: var(--font-accent);
     font-size: 36px;
     line-height: 1;
     text-decoration: none;
@@ -165,11 +168,13 @@ header{
     min-height: 36px;
     padding: 8px 20px;
 }
+
 .cart-button:hover {
     background-color: var(--color-dark-green);
 }
 
-        /* Navigation drawer/popovermenu */
+    /* Navigation drawer */
+
 .menu-overlay {
     position: fixed;
     inset: 0;
@@ -185,12 +190,10 @@ header{
     height: 100dvh;
     background-color:#008F51;
     z-index: 102;
-
     display: flex;
     flex-direction: column;
 }
 
-        /* Menu header with close button and logo */
 .menu-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -246,28 +249,26 @@ header{
 }
 
 
-        /* Hero section */
+/* ========================================
+   05. HOME PAGE
+======================================== */
+ 
 .hero {
     min-height: 952px;
     background-image: url(../images/Hero.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     color: var(--color-white);
     text-align: center;
     padding: 5vh 24px 32px;
 }
 
-        /* Style logo on hero */
 .hero h1 {
-    font-family: var(--font-accent);
-    font-weight: 200;
     font-size: clamp(70px, 18vw, 200px);
     line-height: 1;
 }
@@ -293,8 +294,7 @@ header{
     margin: 0 auto;
 }
 
-
-        /* Shop and Chat sections*/
+/* Shop and Chat features*/
 
 .features {
     display: grid;
@@ -323,7 +323,7 @@ header{
     text-transform: uppercase;
     font-weight: 300;
     text-align: center;
-    margin-bottom: 16;
+    margin-bottom: 16px;
 
 }
 
@@ -339,7 +339,6 @@ header{
     margin-bottom: 36px;
 }
 
-  /* Style images, feature section*/
 .features img {
     display:block;
     width: 100%;
@@ -353,7 +352,6 @@ header{
     margin-bottom: 36px;
 }
 
-  /*Style links as buttons*/
 .features a {
     display: inline-block;
     justify-self: stretch;
@@ -372,12 +370,6 @@ header{
 .features a:hover {
     background-color: var(--color-dark-red);
 }
-
-.features a:focus-visible {
-    outline: 2px solid var(--color-black);
-    outline-offset: 4px;
-}
-
 
   /* How it works section */
 
@@ -401,11 +393,13 @@ header{
     line-height: 1.2;
     border-right: 1px solid var(--color-black);
   }
+
 .how-it-works-steps {
     display: flex;
     flex-direction: column;
   }
 .step {
+
     display: grid;
     grid-template-columns: minmax(0, 320fr) minmax(0, 533fr);
     grid-template-rows: auto;
@@ -418,6 +412,7 @@ header{
 .step:first-child {
     min-height: 261px;
 }
+
 .step:not(:first-child) {
     min-height: 214px;
 }
@@ -456,6 +451,7 @@ header{
     background-color: var(--color-white);
     padding: 64px 42px;
 }
+
 .popular-produce h2 {
     font-size: 36px;
     font-weight: 300;
@@ -463,6 +459,10 @@ header{
     line-height: 1.2;
     margin-bottom: 46px;
 }
+
+/* ========================================
+   06. PRODUCT CARDS
+======================================== */
 
 .product-grid {
     display: grid;
@@ -522,6 +522,7 @@ header{
     gap: 8px;
     margin-top: 16px;
 }
+
 .product-info h3,
 .product-info h2,
 .product-info p {
@@ -529,6 +530,7 @@ header{
     font-weight: 300;
     line-height: 1.2;
 }
+
 .product-weight {
     font-size: 20px;
     font-weight: 300;
@@ -537,82 +539,12 @@ header{
     line-height: 1.2;
 }
 
-    /* Footer */
-.footer {
-    background-color: var(--color-red);
-    color: var(--color-white);
-    padding: 64px 42px 96px;
-}
-.footer-logo {
-    display: block;
-    font-family: var(--font-accent);
-    font-weight: 200;
-    font-size: 48px;
-    line-height: 1;
-    text-decoration: none;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--color-white);
-}
 
-.newsletter {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding-top: 48px;
-    max-width: 448px;
-}
-.newsletter h2 {
-    font-size: 36px;
-    font-weight: 300;
-    text-transform: uppercase;
-    line-height: 1.2;
-}
-.newsletter p {
-    font-size: 24px;
-    font-weight: 200;
-    line-height: 1.4;
-    font-family: var(--font-accent);
-}
+/* ========================================
+   07. PRODUCTS PAGE
+======================================== */
 
-    /* Style Form*/
-.newsletter-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-.newsletter-form input {
-    width: 100%;
-    padding: 10px 16px;
-    background-color: var(--color-white);
-    color: var(--color-black);
-   border: none;
-    border-radius: 4px;
-    font-size: 16px;
-}
-.newsletter-form input::placeholder {
-    color: var(--color-grey);
-    font-size: 16px;
-}
-.newsletter-form button {
-    width: 100%;
-    padding: 10px 16px;
-    margin-top: 8px;
-    background-color: var(--color-sky-blue);
-    color: var(--color-black);
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-}
-.newsletter-form button:hover {
-    background-color: var(--color-cream);
-}
-.newsletter-form input:focus-visible,
-.newsletter-form button:focus-visible {
-    outline: 2px solid var(--color-white);
-    outline-offset: 4px;
-}
-
-    /* Produce page */
+ /* Produce page */
 .produce {
     background-color: var(--color-cream);
     padding: 64px 42px;
@@ -633,8 +565,8 @@ header{
     margin-bottom: 46px;
 }
    
+    /*partnering farms and map*/
 
-    /* Partnering farms section */
 .partnering-farms {
     display: grid;
     grid-template-columns: minmax(0, 475fr) minmax(0, 826fr);
@@ -670,8 +602,18 @@ header{
     isolation: isolate;
 }
 
+#map-status {
+    font-size: 14px;
+    color: var(--color-grey);
+    text-align: center;
+}
 
-    /* Style - Chat page */
+
+/* ========================================
+   08. CHAT PAGE
+======================================== */
+
+/* Style - Chat page */
 .chat {
     position: relative;
     isolation: isolate;
@@ -721,17 +663,19 @@ header{
     gap: 24px;
     overflow-y: auto;
 }
+
 .bot-message {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 14px;
 }
+
 .bot-message:first-child {
     margin-top: auto;
 }
+
 .bot-name {
-    font-family: var(--font-accent);
     font-weight: 300;
     font-size: 16px;
     line-height: 1;
@@ -746,7 +690,23 @@ header{
     width: fit-content;
 }
 
-/* Chat form */
+.user-message {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.user-message p {
+    max-width: 80%;
+    padding: 10px;
+    background-color: var(--color-sky-blue);
+    color:var(--color-black);
+    border-radius: 24px;
+    font-size: 16px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+    /* Chat form */
 .chat-form {
     display: flex;
     align-items: flex-end;
@@ -767,6 +727,7 @@ header{
     line-height: 1.2;
     resize: none;
 }
+
 .chat-form button{
     display: flex;
     align-items: center;
@@ -781,10 +742,12 @@ header{
     font-size: 24px;
     line-height: 1;
 }
+
 .chat-form button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
 .chat-form button:not(:disabled):hover {
     background-color: var(--color-dark-red);
 }
@@ -798,23 +761,8 @@ header{
     text-align: center;
 }
 
-/* User messages - chat page*/
-.user-message {
-    display: flex;
-    justify-content: flex-end;
-}
-.user-message p {
-    max-width: 80%;
-    padding: 10px;
-    background-color: var(--color-sky-blue);
-    color:var(--color-black);
-    border-radius: 24px;
-    font-size: 16px;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-}
+/* Typing indicator */
 
-/* Chat typing indicator*/
 .typing-dots {
     display: flex;
     align-items: center;
@@ -823,6 +771,7 @@ header{
     padding: 14px 20px;
     border-radius: 24px;
 }
+
 .typing-dots span {
     width: 8px;
     height: 8px;
@@ -830,9 +779,11 @@ header{
     background-color: var(--color-black);
     animation: typing 1.2s infinite;
 }
+
 .typing-dots span:nth-child(3) {
     animation-delay: 0.4s;
 }
+
 @keyframes typing {
     0%, 100% {
         opacity: 0.3;
@@ -842,19 +793,97 @@ header{
         opacity: 1;
     }
 }
-@media (prefers-reduced-motion: reduce) {
-    .typing-dots span {
-        animation: none; 
-    }
+
+
+/* ========================================
+   09. FOOTER AND NEWSLETTER
+======================================== */
+
+.footer {
+    background-color: var(--color-red);
+    color: var(--color-white);
+    padding: 64px 42px 96px;
 }
 
+.footer-logo {
+    display: block;
+    font-size: 48px;
+    line-height: 1;
+    text-decoration: none;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--color-white);
+}
 
-    /**** Map ****/
-#map-status {
-    font-size: 14px;
+.newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 48px;
+    max-width: 448px;
+}
+
+.newsletter h2 {
+    font-size: 36px;
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.newsletter p {
+    font-size: 24px;
+    font-weight: 200;
+    line-height: 1.4;
+    font-family: var(--font-accent);
+}
+
+    /* Newsletter Form*/
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.newsletter-form input {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: var(--color-white);
+    color: var(--color-black);
+   border: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.newsletter-form input::placeholder {
     color: var(--color-grey);
-    text-align: center;
+    font-size: 16px;
 }
+
+.newsletter-form button {
+    width: 100%;
+    padding: 10px 16px;
+    margin-top: 8px;
+    background-color: var(--color-sky-blue);
+    color: var(--color-black);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.newsletter-form button:hover {
+    background-color: var(--color-cream);
+}
+
+.newsletter-form .form-status {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    color: var(--color-white);
+    line-height: 1.4;
+}
+   
+
+/* Empty status messages: keep available to assistive technology*/
+
 .form-status:empty,
 .chat-status:empty,
 #map-status:empty {
@@ -868,29 +897,22 @@ header{
 }
 
 
-/* Newsletter form feedback */
-
-.newsletter-form .form-status {
-    font-family: var(--font-primary);
-    font-size: 16px;
-    color: var(--color-white);
-    line-height: 1.4;
-}
-.form-status:empty {
-    display: none;
-}
-
-
-
-   /***** Style mobile *****/
+/* ========================================
+   10. RESPONSIVE DESIGN - mobile
+======================================== */
 
 @media (max-width: 768px) {
+    
+    /* header and navigation */
+
     .navigation-menu {
         width: 100%;
     }
     
+    /* Home page - Hero */
+
     .hero {
-        min-height: calc(100dvh - 72px)
+        min-height: calc(100dvh - 72px);
     }
 
     .hero h1::after {
@@ -902,204 +924,224 @@ header{
         max-width: 240px;
     }
 
+    /* Homepage - Features */
+
     .features {
         grid-template-columns: 1fr;
-        padding: 0;
-        gap: 0;
     }
+
     .shop-section,
     .chat-section {
-        display: flex;
+     display: flex;
         flex-direction: column;
         grid-row: auto;
         gap: 24px;
         padding: 32px 24px;
     }
+
     .shop-section {
-        border-right: none;
-        border-bottom: 1px solid var(--color-black);
+      border-right: none;
     }
+
     .features a {
         align-self: stretch;
     }
+
     .features img {
-        height: auto;
-        aspect-ratio: 464 / 321;
+     height: auto;
+     aspect-ratio: 464 / 321;
+    }
+
+        /* Home page - How it works*/
+
+    .how-it-works {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .how-it-works h2 {
+      padding:64px 18px;
+      font-size: 24px;
+      border-right: none;
+      border-bottom: 1px solid var(--color-black);
+    }
+
+    .step {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 40px 18px;
+    }
+
+    .step:first-child,
+    .step:not(:first-child) {
+        min-height: auto;
+    }
+
+    .step h3 {
+        font-size: 18px;
     }
 
 
-         /* How it works - mobile*/
-.how-it-works {
-    grid-template-columns: 1fr;
-    min-height: auto;
-}
-.how-it-works h2 {
-    padding:64px 18px;
-    font-size: 24px;
-    border-right: none;
-    border-bottom: 1px solid var(--color-black);
-}
-.step {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 40px 18px;
-}
-.step:first-child,
-.step:not(:first-child) {
-    min-height: auto;
-}
-.step h3 {
-    font-size: 18px;
-}
-.step-content {
-    gap: 29px;
+        /* Home page - Popular produce */
+
+    .popular-produce {
+       padding: 64px 18px;   
+    }
+
+    .popular-produce h2 {
+      font-size: 24px;
+    }
+
+    .popular-produce .product-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 80%;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .popular-produce .product-card {
+      scroll-snap-align: start;
+    }
+
+    .popular-produce .product-info {
+       margin-top: 18px;
+    }
+
+    .popular-produce .product-info h3,
+    .popular-produce .product-info p {
+      font-size: 22px;
+    }
+
+    .popular-produce .product-weight {
+        font-size: 18px;
+    }
+
+
+        /* Footer and Newsletter */
+
+    .footer {
+     padding: 64px 18px;
+    }
+
+    .footer-logo {
+       padding-bottom: 24px;
+    }
+
+    .newsletter {
+        max-width: 100%;
+        padding-top: 34px;
+        gap: 34px;
+    }
+
+    .newsletter h2 {
+        font-size: 24px;
+    }
+
+    .newsletter p {
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        min-height: 44px;
+    }
+
+    /* Product page*/
+
+    .produce .product-grid {
+      grid-template-columns: 1fr;
+    }
+
+
+    /* Partnering farms and map */
+
+    .partnering-farms {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 48px 0;
+        gap: 0;
+    }
+
+    .partnering-farms h2 {
+        padding: 0 18px;
+        font-size: 24px;
+        line-height: 1;
+        border-right: none;
+        border-bottom: none;
+        margin-bottom: 24px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .farm-map-container {
+        padding: 0 18px 24px;
+    }
+
+    .farm-map {
+        height: 400px;
+    }
+
+
+        /* Chat page */
+
+    .chat {
+        padding: 0;
+        background-color: var(--color-white);
+    }
+
+    .chat::before {
+        display: none;
+    }
+
+    .chat-window {
+        max-width: none;
+        height: calc(100dvh - 72px);
+        max-height: none;
+        border-radius: 0;
+        padding: 64px 18px 24px;
+        gap: 18px;
+    }
+
+    .back-link {
+        top: 18px;
+        left: 18px;
+        color: var(--color-black);
+    }
+
+    .chat-messages {
+        gap: 18px;
+    }
+
+    .bot-message p {
+        overflow-wrap: anywhere; 
+    }
+
+    .bot-name {
+        flex-shrink: 0;
+    }
+
+
+    .back-link:focus-visible {
+        outline-color: var(--color-black);
+    }
 }
 
 
-        /* Popular produce - mobile */
-.popular-produce {
-    padding: 64px 18px;   
-}
-.popular-produce h2 {
-    font-size: 24px;
-    margin-bottom: 46px;
-}
-.popular-produce .product-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 80%;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-}
-.popular-produce .product-card {
-    min-width: 0;
-    width: 100%;
-    scroll-snap-align: start;
-}
-.popular-produce .product-info {
-    margin-top: 18px;
-}
-.popular-produce .product-info h3,
-.popular-produce .product-info p {
-    font-size: 22px;
-}
-.popular-produce .product-weight {
-    font-size: 18px;
-    margin-top: 12px;
-}
+/* ========================================
+   11. REDUCED MOTION
+======================================== */
 
-
-    /* Footer Mobile */
-.footer {
-    padding: 64px 18px;
-}
-.footer-logo {
-    font-size: 48px;
-    padding-bottom: 24px;
-}
-.newsletter {
-    max-width: 100%;
-    padding-top: 34px;
-    gap: 34px;
-}
-.newsletter h2 {
-    font-size: 24px;
-    line-height:1.2;
-}
-.newsletter p {
-    font-size: 16px;
-    line-height: 1.2;
-}
-.newsletter-form {
-    gap: 16px;
-}
-.newsletter-form input,
-.newsletter-form button {
-    min-height: 44px;
-}
-.newsletter-form button {
-    margin-top: 8px;
-}
-
-    /* Produce page - mobile */
-.produce .product-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-}
-
-.produce .product-card {
-    width: 100%;
-    min-width: 0;
-}
-
-    /* Partnering farms - mobile */
-.partnering-farms {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding: 48px 0;
-    gap: 0;
-}
-.partnering-farms h2 {
-    padding: 0 18px;
-    font-size: 24px;
-    line-height: 1;
-    border-right: none;
-    border-bottom: none;
-    margin-bottom: 24px;
-    text-align: center;
-    justify-content: center;
-    width: 100%;
-}
-.farm-map-container {
-    padding: 0 18px 24px;
-}
-.farm-map {
-    width: 100%;
-    height: 400px;
-}
-
-
-    /* Chat page - mobile */
-.chat {
-    min-height: calc(100dvh - 72px);
-    padding: 0;
-    background-color: var(--color-white);
-}
-.chat::before {
-    display: none;
-}
-.chat-window {
-    max-width: none;
-    height: calc(100dvh - 72px);
-    max-height: none;
-    border-radius: 0;
-    padding: 64px 18px 24px;
-    gap: 18px
-}
-.back-link {
-    top: 18px;
-    left: 18px;
-    color: var(--color-black);
-}
-.chat-messages {
-    gap: 18px;
-}
-
-    /* Chat form - mobile*/
-.bot-message p {
-    overflow-wrap: anywhere; 
-}
-.bot-name {
-    flex-shrink: 0;
-}
-.chat-form button {
-    width: 60px;
-    height: 44px;
-}
-
-.back-link:focus-visible {
-    outline-color: var(--color-black);
-}
+@media (prefers-reduced-motion: reduce) {
+    button,
+    .features a {
+        transition: none;
+    }
+    
+    .typing-dots span {
+        animation: none; 
+    }
 
 }
