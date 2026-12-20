@@ -93,6 +93,23 @@ h1, h2, h3 {
     font-weight: 200;
 }
 
+    /* Keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 4px;
+}
+.footer a:focus-visible,
+.footer input:focus-visible,
+.footer button:focus-visible,
+.back-link:focus-visible {
+    outline-color: var(--color-white);
+}
+
+
+
         /* Header and navigation */
 header{
     position: sticky;
@@ -1074,6 +1091,10 @@ header{
 .chat-form button {
     width: 60px;
     height: 44px;
+}
+
+.back-link:focus-visible {
+    outline-color: var(--color-black);
 }
 
 }
