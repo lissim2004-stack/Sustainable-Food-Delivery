@@ -54,6 +54,16 @@ textarea {
     cursor: pointer;
 }
 
+button {
+    transition: background-color 0.2s ease,
+                opacity 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
+
 [hidden] {
     display: none !important;
 }
@@ -138,6 +148,9 @@ header{
     min-height: 36px;
     padding: 8px 20px;
 }
+.cart-button:hover {
+    background-color: var(--color-dark-green);
+}
 
         /* Navigation drawer/popovermenu */
 .menu-overlay {
@@ -207,6 +220,12 @@ header{
 
 .menu-checkout {
     margin-top: auto;
+}
+
+.menu-button:hover,
+.close-menu:hover,
+.checkout-button:hover {
+    opacity: 0.7;
 }
 
 
@@ -472,7 +491,7 @@ header{
     font-size: 16px;
     line-height: 1;
 }
-.add-to-basket hover {
+.add-to-basket:hover {
     background-color: var(--color-red);
 }
 .add-to-basket:focus-visible {
@@ -567,7 +586,7 @@ header{
     border-radius: 8px;
     font-size: 16px;
 }
-.newslette-form button:hover {
+.newsletter-form button:hover {
     background-color: var(--color-cream);
 }
 .newsletter-form input:focus-visible,
@@ -749,6 +768,10 @@ header{
     opacity: 0.5;
     cursor: not-allowed;
 }
+.chat-form button:not(:disabled):hover {
+    background-color: var(--color-dark-red);
+}
+
 .chat-status {
     font-size: 16px;
     color: var(--color-red);
