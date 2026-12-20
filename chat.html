@@ -10,8 +10,7 @@
 </head>
 
 <body>
-
-     <header>
+    <header>
         <nav class="navbar" aria-label="Main Navigation">
 
             <button type="button"
@@ -36,12 +35,10 @@
 
         <nav class="navigation-menu"
              id="navigation-menu" 
-             aria-label="Side 
-             navigation" 
+             aria-label="Side navigation" 
              hidden>
 
-             <div class="menu-header">
-
+            <div class="menu-header">
                 <button type="button"
                         class="close-menu"
                         aria-label="Close menu">
@@ -49,10 +46,9 @@
                 </button>
                     
                 <a href="index.html" class="logo">FRAM</a>
+            </div>
 
-             </div>
-
-             <ul class="menu-links">
+            <ul class="menu-links">
                 <li><a href="products.html">Products</a></li>
                 <li><a href="chat.html">Chat</a></li>
                 <li class="menu-checkout">
@@ -60,11 +56,9 @@
                         Checkout
                     </button>
                 </li>
-             </ul>
+            </ul>
         </nav>
-
     </header>
-
     
     <main>
 
@@ -76,10 +70,13 @@
 
             <div class="chat-window">
 
-                <div class="chat-messages" role="log">
+                <div class="chat-messages" 
+                     role="log"
+                     aria-label="Chat conversation">
+
                     <div class="bot-message">
                         <span class="bot-name">FRAM</span>
-                        <p>What can I help you with today?</p>
+                        <p>What can I help you with today? Ask me about products, prices,delivery, farms or sustainability</p>
                     </div>
                 </div>
 
@@ -101,19 +98,17 @@
                     </label>
 
                     <textarea id="chat-input"
-                                name="message"
-                                placeholder="Type your message here..."
-                               required></textarea>
+                              name="message"
+                              placeholder="Type your message here..."
+                              required></textarea>
 
                     <button type="submit" aria-label="Send message">
                         ↑
                     </button>
                 </form>
-
             </div>
         </section>
 
     </main>
-
 </body>
 </html>

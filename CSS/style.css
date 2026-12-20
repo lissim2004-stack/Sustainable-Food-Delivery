@@ -797,9 +797,6 @@ header{
     padding: 8px;
     text-align: center;
 }
-.chat-status:empty {
-    display: none;
-}
 
 /* User messages - chat page*/
 .user-message {
@@ -858,8 +855,16 @@ header{
     color: var(--color-grey);
     text-align: center;
 }
+.form-status:empty,
+.chat-status:empty,
 #map-status:empty {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+    border: 0;
 }
 
 
