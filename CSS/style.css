@@ -631,6 +631,7 @@ header{
     height: 401px;
     background-color: var(--color-sky-blue);
     overflow: hidden;
+    isolation: isolate;
 }
 
 
