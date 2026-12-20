@@ -6,6 +6,7 @@
     <title>FRAM | Chat</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script src="js/chat.js" defer></script>
 </head>
 
 <body>
@@ -76,12 +77,23 @@
             <div class="chat-window">
 
                 <div class="chat-messages" role="log">
-
                     <div class="bot-message">
                         <span class="bot-name">FRAM</span>
                         <p>What can I help you with today?</p>
                     </div>
                 </div>
+
+                <div class="bot-message typing-indicator" hidden aria-hidden="true">
+                    <span class="bot-name">FRAM</span>
+
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <p class="chat-status" role="status"></p>
 
                 <form class="chat-form">
                     <label for="chat-input" class="visually-hidden">
@@ -94,11 +106,9 @@
                                required></textarea>
 
                     <button type="submit" aria-label="Send message">
-                        Send
+                        ↑
                     </button>
                 </form>
-
-                <p class="chat-status" role="status"></p>
 
             </div>
         </section>

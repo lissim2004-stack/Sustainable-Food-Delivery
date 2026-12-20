@@ -742,17 +742,77 @@ header{
     color: var(--color-white);
     border: none;
     border-radius: 16px;
-    font-size: 16px;
+    font-size: 24px;
     line-height: 1;
 }
+.chat-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 .chat-status {
-    font-size: 14px;
-    color: var(--color-grey);
+    font-size: 16px;
+    color: var(--color-red);
+    border: 1px solid var(--color-red);
+    border-radius: 4px;
+    padding: 8px;
+    text-align: center;
 }
 .chat-status:empty {
     display: none;
 }
 
+/* User messages - chat page*/
+.user-message {
+    display: flex;
+    justify-content: flex-end;
+}
+.user-message p {
+    max-width: 80%;
+    padding: 10px;
+    background-color: var(--color-sky-blue);
+    color:var(--color-black);
+    border-radius: 24px;
+    font-size: 16px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* Chat typing indicator*/
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: var(--color-cream);
+    padding: 14px 20px;
+    border-radius: 24px;
+}
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-black);
+    animation: typing 1.2s infinite;
+}
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+@keyframes typing {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .typing-dots span {
+        animation: none; 
+    }
+}
+
+
+    /**** Map ****/
 #map-status {
     font-size: 14px;
     color: var(--color-grey);
