@@ -619,6 +619,7 @@ header{
 }
 .farm-map-container {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 64px;
@@ -751,6 +752,14 @@ header{
     display: none;
 }
 
+#map-status {
+    font-size: 14px;
+    color: var(--color-grey);
+    text-align: center;
+}
+#map-status:empty {
+    display: none;
+}
 
    /***** Style mobile *****/
 
