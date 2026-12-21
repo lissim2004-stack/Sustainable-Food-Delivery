@@ -558,7 +558,7 @@ header{
     margin-bottom: 24px;
 }
 .produce-description {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 300;
     line-height: 1.4;
     max-width: 700px;
@@ -1055,6 +1055,9 @@ header{
       grid-template-columns: 1fr;
     }
 
+    .produce-description {
+        font-size: 18px;
+    }
 
     /* Partnering farms and map */
 
